@@ -1,0 +1,21 @@
+name: Mastery Monitor
+
+on:
+  schedule:
+    # Run every 30 minutes from 14:00 UTC to 21:00 UTC (7:30 PM IST to 2:30 AM IST)
+    - cron: '*/30 14-21 * * *'
+  workflow_dispatch: # Allows manual triggering for testing
+
+jobs:
+  check-progress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          
+      - name: Run Check Script
+        run: node index.js
